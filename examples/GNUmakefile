@@ -91,10 +91,10 @@ endif
 # performance.  Unfortunately, this might surprise someone
 # who says, e.g., make CPPFLAGS=-O0.  Oh well...
 ifndef CFLAGS
-CFLAGS:=-O
+CFLAGS:=-O2
 endif
 ifndef CXXFLAGS
-CXXFLAGS:=-O
+CXXFLAGS:=-O2
 endif
 
 %.i : %.ocl
