@@ -94,7 +94,7 @@ ifndef CFLAGS
 CFLAGS:=-O
 endif
 ifndef CXXFLAGS
-CXXFLAGS:=-O
+CXXFLAGS:=-O2
 endif
 
 %.i : %.ocl
