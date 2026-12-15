@@ -65,7 +65,9 @@ static CUDAInfo *cuda_init(const char *devstr)
     }
     for (i = 0; i < ndev; i++) {
 	struct cudaDeviceProp cu;
+		int clockRate; /* KHz; cudaDeviceProp::clockRate was removed in CUDA 13 */
 	CHECKCALL( cudaGetDeviceProperties (&cu, i) );
+		CHECKCALL( cudaDeviceGetAttribute (&clockRate, cudaDevAttrClockRate, i) );
 	// Number of cores is not available from a query, have to hardwire
 	// some knowledge here, from web articles about the various generations
 	// SM or SMX, might also find this info in
@@ -108,10 +110,10 @@ static CUDAInfo *cuda_init(const char *devstr)
 	    fprintf(stderr, "WARNING: Unknown number of cores per MP for this device: assuming %d, so cpb calculation will be wrong and choice of blocks/grid might be suboptimal\n", coremultguess);
 	}
 	/* clockrate is in KHz */
-	cycles = 1e3 * cu.clockRate * cores;
+	cycles = 1e3 * clockRate * cores;
 	printf("  %d: maj %d min %d %s%s ( %d units @ %g MHz ECC=%d %d cores %g Gcycles/s)\n",
 	   i, cu.major, cu.minor, cu.name, cu.integrated ? " integrated" : "",
-	   cu.multiProcessorCount, cu.clockRate*1e-3, cu.ECCEnabled, cores, cycles*1e-9);
+	   cu.multiProcessorCount, clockRate*1e-3, cu.ECCEnabled, cores, cycles*1e-9);
 	if ((devstr && strstr(cu.name, devstr) == NULL )||
 	    devdev >= 0 && i != devdev) {
 	    dprintf(("skipping device %s\n", cu.name));
