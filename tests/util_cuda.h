@@ -65,9 +65,9 @@ static CUDAInfo *cuda_init(const char *devstr)
     }
     for (i = 0; i < ndev; i++) {
 	struct cudaDeviceProp cu;
-		int clockRate; /* KHz; cudaDeviceProp::clockRate was removed in CUDA 13 */
+	int clockRate; /* KHz; cudaDeviceProp::clockRate was removed in CUDA 13 */
 	CHECKCALL( cudaGetDeviceProperties (&cu, i) );
-		CHECKCALL( cudaDeviceGetAttribute (&clockRate, cudaDevAttrClockRate, i) );
+	CHECKCALL( cudaDeviceGetAttribute (&clockRate, cudaDevAttrClockRate, i) );
 	// Number of cores is not available from a query, have to hardwire
 	// some knowledge here, from web articles about the various generations
 	// SM or SMX, might also find this info in
